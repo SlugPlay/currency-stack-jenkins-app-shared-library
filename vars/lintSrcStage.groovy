@@ -7,7 +7,7 @@ def call() {
     docker.image(golangciImage).inside("--entrypoint=''") {
         sh 'GOLANGCI_LINT_CACHE=/tmp/golangci-lint GOCACHE=/tmp/go-build GOMODCACHE=/tmp/mod golangci-lint run --output.html.path reports/golangci-report.html'
     }
-    archiveArtifacts artifacts: 'reports/golangci-report.json', allowEmptyArchive: true
+    archiveArtifacts artifacts: 'reports/golangci-report.html', allowEmptyArchive: true
 
     echo 'Lint Sorce Code Test Done Succesfully!'
 }
