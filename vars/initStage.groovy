@@ -32,5 +32,6 @@ def dockerHubLogin() {
                 passwordVariable: 'DOCKERHUB_PASS'
             )
         ]) {
-            sh 'docker login -u ${DOCKERHUB_USER} -p ${DOCKERHUB_PASS}'
+            sh "docker login -u ${DOCKERHUB_USER} -p ${DOCKERHUB_PASS}"
+    }
 }
