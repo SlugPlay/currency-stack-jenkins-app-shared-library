@@ -4,7 +4,7 @@ def call() {
 
     echo 'Starting Lint Dockerfile Test'
     docker.image(hadolintImage).inside("--entrypoint='' --rm") {
-        sh 'semgrep ci --config auto'
+        sh 'hadolint build/Dockerfile'
     }
     echo 'Lint Sorce Dockerfile Done Succesfully!'
 }
