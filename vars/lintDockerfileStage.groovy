@@ -3,7 +3,7 @@ def call() {
     '@sha256:27086352fd5e1907ea2b934eb1023f217c5ae087992eb59fde121dce9c9ff21e'
 
     echo 'Starting Lint Dockerfile Test'
-    docker.image(hadolintImage).inside("--entrypoint='' --rm") {
+    docker.image(hadolintImage).inside("--entrypoint=''") {
         sh 'hadolint build/Dockerfile'
     }
     echo 'Lint Sorce Dockerfile Done Succesfully!'
