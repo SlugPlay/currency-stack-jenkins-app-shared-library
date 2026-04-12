@@ -3,7 +3,11 @@ def call() {
 
     docker.withRegistry('', 'dockerhub-creds') {
         dockerImage.push(env.IMAGE_TAG)
-        dockerImage.push('latest')
+        if (env.TAG_NAME) {
+            dockerImage.push('latest')
+        } else {
+            dockerImage.push('latest-staging')
+        }
     }
 
     echo "Pushed Docker image: ${env.BUILT_IMAGE}"
