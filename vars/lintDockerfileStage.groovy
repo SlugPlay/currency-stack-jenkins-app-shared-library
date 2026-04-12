@@ -4,7 +4,7 @@ def call() {
 
     echo 'Starting Lint Dockerfile Test'
 
-    sh "docker run ${hadolintImage} < build/Dockerfile"
+    sh "docker run --rm ${hadolintImage} < build/Dockerfile"
 
     echo 'Lint Sorce Dockerfile Done Succesfully!'
 }
