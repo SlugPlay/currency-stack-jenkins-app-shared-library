@@ -1,6 +1,10 @@
 def call() {
+    echo 'Init Stage Starting"'
+
     createDockerTags()
     dockerHubLogin()
+
+    echo 'Init Stage Done Succesfully!"'
 }
 
 def createDockerTags() {
