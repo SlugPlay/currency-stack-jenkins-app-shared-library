@@ -1,4 +1,9 @@
 def call() {
+    createDockerTags()
+    dockerHubLogin()
+}
+
+def createDockerTags() {
     env.IMAGE_BASE = 'slugplayworking/currency-app-min'
     env.DOCKERFILE_PATH = 'build/Dockerfile'
 
@@ -15,4 +20,17 @@ def call() {
     echo "IMAGE_TAG: ${env.IMAGE_TAG}"
     echo "IMAGE_NAME: ${env.IMAGE_NAME}"
     echo "IMAGE_NAME_LATEST: ${env.IMAGE_NAME_LATEST}"
+}
+
+
+def dockerHubLogin() {
+    // This is temprorary function for solve unathenticated pulls limit issue
+    withCredentials([
+            usernamePassword(
+                credentialsId: 'dockerhub-creds',
+                usernameVariable: 'DOCKERHUB_USER',
+                passwordVariable: 'DOCKERHUB_PASS'
+            )
+        ]) {
+            sh 'docker login -u ${DOCKERHUB_USER} -p ${DOCKERHUB_PASS}'
 }
