@@ -6,10 +6,7 @@ def call() {
 
     docker.image(golangImage).inside("--entrypoint=''") {
         sh 'GOPATH=/tmp/gopath GOCACHE=/tmp/go-cache GOMODCACHE=/tmp/go-mod-cache go install github.com/securego/gosec/v2/cmd/gosec@latest'
-        sh 'ls -al'
-        sh 'ls -al reports'
-        sh 'sleep 9999999'
-        sh '/tmp/gopath/bin/gosec -fmt sarif -out reports/gosec-report.sarif  ./...'
+        sh 'GOPATH=/tmp/gopath GOCACHE=/tmp/go-cache GOMODCACHE=/tmp/go-mod-cache /tmp/gopath/bin/gosec -fmt sarif -out reports/gosec-report.sarif  ./...'
     }
     archiveArtifacts artifacts: 'reports/gosec-report.sarif', allowEmptyArchive: true
 
