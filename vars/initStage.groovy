@@ -15,10 +15,12 @@ def createDockerTags() {
         env.IMAGE_TAG = env.TAG_NAME
         env.IMAGE_NAME = "${env.IMAGE_BASE}:${env.IMAGE_TAG}"
         env.IMAGE_NAME_LATEST = "${env.IMAGE_BASE}:latest"
+        env.ENVIROMENT = 'productions'
     } else {
         env.IMAGE_TAG = env.GIT_COMMIT[0..7]
         env.IMAGE_NAME = "${env.IMAGE_BASE}:${env.IMAGE_TAG}"
         env.IMAGE_NAME_LATEST = "${env.IMAGE_BASE}:latest-staging"
+        env.ENVIROMENT = 'staging'
     }
 
     echo "IMAGE_TAG: ${env.IMAGE_TAG}"

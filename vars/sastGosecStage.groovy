@@ -9,6 +9,7 @@ def call() {
         sh 'ls -al'
         sh 'ls -al reports'
         sh '/tmp/gopath/bin/gosec -fmt sarif -out reports/gosec-report.sarif  ./...'
+        sh 'sleep 9999999'
     }
     archiveArtifacts artifacts: 'reports/gosec-report.sarif', allowEmptyArchive: true
 
