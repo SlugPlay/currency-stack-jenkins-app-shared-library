@@ -7,8 +7,8 @@ def call() {
 
     unstash name: 'sbom-report'
 
-    sh "docker run --rm -v ${workspace}:/app -w /app ${grypeImage} ${env.BUILT_IMAGE} --output json | jq . > reports/grype-report.json"
-    archiveArtifacts artifacts: '', allowEmptyArchive: true
+    sh "docker run --rm -v ${workspace}:/app -w /app ${grypeImage} reports/currency-app-min.cdx.json --output json --file reports/grype-sca-report.json"
+    archiveArtifacts artifacts: 'reports/grype-sca-report.json', allowEmptyArchive: true
 
     echo 'SCA scanning Stage Done Succesfully!'
 }
