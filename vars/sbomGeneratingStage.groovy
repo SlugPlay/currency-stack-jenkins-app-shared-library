@@ -10,7 +10,6 @@ def call() {
 
     sh 'ls -la reports/'
     sh 'cat reports/currency-app-min.cdx.json'
-    stash name: 'sbom-report', includes: 'reports/currency-app-min.cdx.json'
 
     echo 'SBOM Generating Stage Done Succesfully!'
 }

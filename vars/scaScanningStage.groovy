@@ -7,8 +7,6 @@ def call() {
 
     sh 'ls -al reports/'
 
-    unstash name: 'sbom-report'
-
     sh "docker run --rm -v ${workspace}:/app -w /app ${grypeImage} reports/currency-app-min.cdx.json --output json --file reports/grype-sca-report.json"
     archiveArtifacts artifacts: 'reports/grype-sca-report.json', allowEmptyArchive: true
 
