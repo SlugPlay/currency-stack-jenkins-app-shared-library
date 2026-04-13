@@ -7,7 +7,7 @@ def call() {
 
     sh 'ls -al reports/'
 
-    sh "docker run --rm -v ${workspace}:/app -w /app ${trivyImage} sbom --format json --output reports/trivy-sca-report.json reports/trivy-container-report.json"
+    sh "docker run --rm -v ${workspace}:/app -w /app ${trivyImage} sbom --format json --output reports/trivy-sca-report.json reports/currency-app-min.cdx.json"
     archiveArtifacts artifacts: 'reports/trivy-sca-report.json', allowEmptyArchive: true
 
     echo 'SCA scanning Stage Done Succesfully!'
