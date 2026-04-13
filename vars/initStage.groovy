@@ -1,13 +1,13 @@
 def call() {
     echo 'Init Stage Starting"'
 
-    createDockerTags()
+    requestAnalyse()
     dockerHubLogin()
 
     echo 'Init Stage Done Succesfully!"'
 }
 
-def createDockerTags() {
+def requestAnalyse() {
     env.IMAGE_BASE = 'slugplayworking/currency-app-min'
     env.DOCKERFILE_PATH = 'build/Dockerfile'
 
@@ -15,17 +15,33 @@ def createDockerTags() {
         env.IMAGE_TAG = env.TAG_NAME
         env.IMAGE_NAME = "${env.IMAGE_BASE}:${env.IMAGE_TAG}"
         env.IMAGE_NAME_LATEST = "${env.IMAGE_BASE}:latest"
-        env.ENVIROMENT = 'productions'
-    } else {
+        env.ENVIROMENT = 'production'
+        env.ENTRYPONT = 'tag'
+    } else if (env.BRANCH_NAME == "main" ) {
         env.IMAGE_TAG = env.GIT_COMMIT[0..7]
         env.IMAGE_NAME = "${env.IMAGE_BASE}:${env.IMAGE_TAG}"
         env.IMAGE_NAME_LATEST = "${env.IMAGE_BASE}:latest-staging"
         env.ENVIROMENT = 'staging'
+        env.ENTRYPONT = 'main-branch'
+    } else if (env.CHANGE_ID) {
+        env.IMAGE_TAG = env.GIT_COMMIT[0..7]
+        env.IMAGE_NAME = "${env.IMAGE_BASE}:${env.IMAGE_TAG}"
+        env.IMAGE_NAME_LATEST = 'null'
+        env.ENVIROMENT = 'null'
+        env.ENTRYPONT = 'merge-request'
+    } else {
+        env.IMAGE_TAG = 'null'
+        env.IMAGE_NAME = 'null'
+        env.IMAGE_NAME_LATEST = 'null'
+        env.ENVIROMENT = 'null'
+        env.ENTRYPONT = 'feature-branch'
     }
 
     echo "IMAGE_TAG: ${env.IMAGE_TAG}"
     echo "IMAGE_NAME: ${env.IMAGE_NAME}"
     echo "IMAGE_NAME_LATEST: ${env.IMAGE_NAME_LATEST}"
+    echo "ENVIROMENT: ${env.ENVIROMENT}"
+    echo "ENTRYPONT: ${env.ENTRYPONT}"
 }
 
 
