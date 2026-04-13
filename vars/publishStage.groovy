@@ -5,9 +5,9 @@ def call() {
 
     docker.withRegistry('', 'dockerhub-creds') {
         dockerImage.push(env.IMAGE_TAG)
-        if (env.TAG_NAME) {
+        if (env.ENTRYPONT == 'tag') {
             dockerImage.push('latest')
-        } else {
+        } else if (env.ENTRYPONT == 'main-branch') {
             dockerImage.push('latest-staging')
         }
     }
