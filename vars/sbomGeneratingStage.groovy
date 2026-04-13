@@ -8,6 +8,8 @@ def call() {
     sh "docker run --rm -v ${workspace}:/app -w /app ${syftImage} ${env.BUILT_IMAGE} -o cyclonedx-json=reports/currency-app-min.cdx.json"
     archiveArtifacts artifacts: 'reports/currency-app-min.cdx.json', allowEmptyArchive: true
 
+    sh 'ls -la reports/'
+    sh 'cat reports/currency-app-min.cdx.json'
     stash name: 'sbom-report', includes: 'reports/currency-app-min.cdx.json'
 
     echo 'SBOM Generating Stage Done Succesfully!'
