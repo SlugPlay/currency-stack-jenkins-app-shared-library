@@ -8,8 +8,8 @@ def call() {
         sh 'GOPATH=/tmp/gopath GOCACHE=/tmp/go-cache GOMODCACHE=/tmp/go-mod-cache go install github.com/securego/gosec/v2/cmd/gosec@latest'
         sh 'ls -al'
         sh 'ls -al reports'
-        sh '/tmp/gopath/bin/gosec -fmt sarif -out reports/gosec-report.sarif  ./...'
         sh 'sleep 9999999'
+        sh '/tmp/gopath/bin/gosec -fmt sarif -out reports/gosec-report.sarif  ./...'
     }
     archiveArtifacts artifacts: 'reports/gosec-report.sarif', allowEmptyArchive: true
 
