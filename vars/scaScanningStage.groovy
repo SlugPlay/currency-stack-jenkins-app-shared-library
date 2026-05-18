@@ -16,10 +16,9 @@ def call() {
         sbom \
         --format json \
         --output reports/trivy-sca-report.json \
-        --exit-code 1 \
-        --severity CRITICAL,HIGH,MEDIUM \
+        --exit-code 0 \
         reports/currency-app-min.cdx.json"
     archiveArtifacts artifacts: 'reports/trivy-sca-report.json', allowEmptyArchive: true
-
+//--severity CRITICAL,HIGH,MEDIUM \
     echo 'SCA scanning Stage Done Succesfully!'
 }

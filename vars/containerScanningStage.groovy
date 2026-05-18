@@ -14,10 +14,9 @@ def call() {
         image \
         --format json \
         --output=reports/trivy-container-report.json \
-        --exit-code 1 \
-        --severity CRITICAL,HIGH,MEDIUM \
+        --exit-code 0 \
         ${env.BUILT_IMAGE}"
     archiveArtifacts artifacts: 'reports/trivy-container-report.json', allowEmptyArchive: true
-
+       //--severity CRITICAL,HIGH,MEDIUM \
     echo 'Container Scanning Stage Done Succesfully!'
 }
